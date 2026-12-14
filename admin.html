@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbería | Panel de Administración</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">✂</span>
+        <div>
+          <h1>Navaja &amp; Estilo</h1>
+          <p class="brand-sub">Panel de Gestión</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Vista cliente</a>
+        <button type="button" class="btn-ghost" id="btn-logout" style="display:none;">Cerrar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Vista de Login -->
+    <section id="login-section" class="card login-card">
+      <h2>Acceso al sistema</h2>
+      <p class="muted-text">Ingresa con tu usuario y PIN para ver tu agenda o administrar la barbería.</p>
+
+      <form id="login-form" class="admin-form">
+        <div class="field">
+          <label for="login-user">Usuario (ej. admin, carlos, mateo)</label>
+          <input type="text" id="login-user" required placeholder="Tu usuario" />
+        </div>
+        <div class="field">
+          <label for="login-pin">PIN de acceso</label>
+          <input type="password" id="login-pin" required placeholder="••••" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+      </form>
+      <p class="helper-note">Prueba local: <strong>admin</strong> / 1234 — <strong>carlos</strong> / 1111 — <strong>mateo</strong> / 2222</p>
+    </section>
+
+    <!-- Vista del Panel (oculta hasta iniciar sesión) -->
+    <section id="panel-section" style="display:none;">
+      <div class="panel-header">
+        <div>
+          <h2 id="panel-title">Agenda</h2>
+          <p class="muted-text" id="panel-subtitle">Sesión activa</p>
+        </div>
+        <div class="stats-row" id="stats-row"></div>
+      </div>
+
+      <!-- Pestañas del panel -->
+      <div class="tabs-bar" id="tabs-bar">
+        <button type="button" class="tab-btn is-active" data-tab="citas">Citas y Recordatorios</button>
+        <button type="button" class="tab-btn admin-only" data-tab="barberos">Barberos</button>
+        <button type="button" class="tab-btn admin-only" data-tab="servicios">Servicios</button>
+        <button type="button" class="tab-btn admin-only" data-tab="bloqueos">Bloqueos</button>
+      </div>
+
+      <!-- Tab 1: Citas -->
+      <div class="card tab-panel is-active" id="tab-citas">
+        <div class="toolbar">
+          <div class="field">
+            <label for="filtro-fecha">Filtrar por fecha</label>
+            <input type="date" id="filtro-fecha" />
+          </div>
+          <div class="field admin-only" id="filtro-barbero-wrap">
+            <label for="filtro-barbero">Barbero</label>
+            <select id="filtro-barbero" class="select-input">
+              <option value="ALL">Todos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Cliente</th>
+                <th>Servicio</th>
+                <th>Barbero</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="citas-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Barberos (Solo Admin) -->
+      <div class="card tab-panel admin-only" id="tab-barberos">
+        <h3>Agregar nuevo barbero</h3>
+        <form id="form-barbero" class="grid-form">
+          <div class="field">
+            <label for="barb-nombre">Nombre</label>
+            <input type="text" id="barb-nombre" required placeholder="Ej. Diego" />
+          </div>
+          <div class="field">
+            <label for="barb-esp">Especialidad</label>
+            <input type="text" id="barb-esp" required placeholder="Ej. Fades y diseño" />
+          </div>
+          <div class="field">
+            <label for="barb-wa">WhatsApp</label>
+            <input type="text" id="barb-wa" required placeholder="50499999999" />
+          </div>
+          <div class="field">
+            <label for="barb-dias">Días (0=Dom..6=Sáb)</label>
+            <input type="text" id="barb-dias" value="1,2,3,4,5,6" required />
+          </div>
+          <div class="field">
+            <label for="barb-ini">Hora inicio</label>
+            <input type="time" id="barb-ini" value="09:00" required />
+          </div>
+          <div class="field">
+            <label for="barb-fin">Hora fin</label>
+            <input type="time" id="barb-fin" value="18:00" required />
+          </div>
+          <div class="field form-submit-col">
+            <button type="submit" class="btn btn-primary">Guardar barbero</button>
+          </div>
+        </form>
+
+        <h3 class="mt-2">Equipo registrado</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Horario</th>
+                <th>Días</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="barberos-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Servicios (Solo Admin) -->
+      <div class="card tab-panel admin-only" id="tab-servicios">
+        <h3>Agregar servicio / corte</h3>
+        <form id="form-servicio" class="grid-form">
+          <div class="field">
+            <label for="srv-nombre">Nombre del servicio</label>
+            <input type="text" id="srv-nombre" required placeholder="Ej. Corte + Cejas" />
+          </div>
+          <div class="field">
+            <label for="srv-dur">Duración (min)</label>
+            <input type="number" id="srv-dur" min="10" step="5" value="30" required />
+          </div>
+          <div class="field">
+            <label for="srv-precio">Precio (L.)</label>
+            <input type="number" id="srv-precio" min="0" step="5" value="200" required />
+          </div>
+          <div class="field form-submit-col">
+            <button type="submit" class="btn btn-primary">Agregar servicio</button>
+          </div>
+        </form>
+
+        <h3 class="mt-2">Catálogo de servicios</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Servicio</th>
+                <th>Duración</th>
+                <th>Precio</th>
+                <th>Estado</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="servicios-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 4: Bloqueos (Solo Admin) -->
+      <div class="card tab-panel admin-only" id="tab-bloqueos">
+        <h3>Bloquear día o ausencia de barbero</h3>
+        <form id="form-bloqueo" class="grid-form">
+          <div class="field">
+            <label for="blq-barbero">Barbero</label>
+            <select id="blq-barbero" class="select-input"></select>
+          </div>
+          <div class="field">
+            <label for="blq-fecha">Fecha</label>
+            <input type="date" id="blq-fecha" required />
+          </div>
+          <div class="field">
+            <label for="blq-motivo">Motivo</label>
+            <input type="text" id="blq-motivo" required placeholder="Ej. Descanso / Trámite" />
+          </div>
+          <div class="field form-submit-col">
+            <button type="submit" class="btn btn-primary">Bloquear día</button>
+          </div>
+        </form>
+
+        <h3 class="mt-2">Bloqueos activos</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Barbero</th>
+                <th>Motivo</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="bloqueos-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

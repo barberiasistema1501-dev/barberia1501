@@ -1,0 +1,249 @@
+/* Hero */
+.hero {
+    padding: 3rem 0 2rem;
+    max-width: 680px;
+  }
+  
+  .badge {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  
+  .hero h2 {
+    font-size: clamp(1.75rem, 4vw, 2.6rem);
+    line-height: 1.15;
+    margin-bottom: 0.85rem;
+  }
+  
+  .hero p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Booking Layout */
+  .booking-layout {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 1.5rem;
+    padding: 1rem 0 3.5rem;
+    align-items: start;
+  }
+  
+  .booking-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+  }
+  
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  
+  .step-header h3 {
+    font-size: 1.05rem;
+  }
+  
+  /* Options & Barbers */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  
+  .option-card,
+  .barber-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+  
+  .option-card input,
+  .barber-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .option-card:has(input:checked),
+  .barber-card:has(input:checked) {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  
+  .option-body {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .option-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  
+  .option-meta {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  
+  .barbers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  
+  .barber-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  
+  .barber-info {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .barber-info span {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.1rem;
+  }
+  
+  .slots-label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.6rem;
+  }
+  
+  .slots-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  
+  .slot-btn {
+    padding: 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  
+  .slot-btn.is-selected {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  
+  .slot-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+  
+  /* Summary */
+  .summary-panel {
+    position: sticky;
+    top: 5.2rem;
+  }
+  
+  .summary-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .summary-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .summary-list li {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  
+  .summary-list strong {
+    color: var(--text);
+  }
+  
+  .total-row {
+    border-top: 1px solid var(--border);
+    padding-top: 0.75rem;
+    font-size: 1rem !important;
+  }
+  
+  .total-row strong {
+    color: var(--accent);
+  }
+  
+  /* Responsive Cliente */
+  @media (max-width: 860px) {
+    .booking-layout {
+      grid-template-columns: 1fr;
+    }
+  
+    .summary-panel {
+      position: static;
+    }
+  
+    .barbers-grid,
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 520px) {
+    .options-grid,
+    .slots-grid {
+      grid-template-columns: 1fr;
+    }
+  }

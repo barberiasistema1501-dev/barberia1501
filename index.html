@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbería | Reserva tu Cita</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/cliente.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">✂</span>
+        <div>
+          <h1>Nombre de la barberia</h1>
+          <p class="brand-sub">Frase de la barberia</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="admin.html">Vista del barbero</a>
+        <a href="#reservar">Reservar</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#barberos">Barberos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Agenda en línea • Hasta 14 días</span>
+      <h2>Tu corte a la hora exacta, con tu barbero de confianza.</h2>
+      <p>Selecciona tu servicio, elige al barbero que prefieras y aparta tu espacio en menos de un minuto.</p>
+      <a href="#reservar" class="btn btn-primary">Agendar ahora</a>
+    </section>
+
+    <section id="reservar" class="booking-layout">
+      <div class="booking-steps">
+        <!-- Paso 1: Servicio -->
+        <div class="card">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <h3>Elige un servicio</h3>
+          </div>
+          <div class="options-grid" id="servicios">
+            <label class="option-card">
+              <input type="radio" name="servicio" value="Corte Clásico" data-duracion="30" data-precio="180" />
+              <div class="option-body">
+                <span class="option-title">Corte Clásico</span>
+                <span class="option-meta">30 min • L. 180</span>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="radio" name="servicio" value="Fade + Barba" data-duracion="45" data-precio="260" checked />
+              <div class="option-body">
+                <span class="option-title">Fade + Barba</span>
+                <span class="option-meta">45 min • L. 260</span>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="radio" name="servicio" value="Perfilado de Barba" data-duracion="20" data-precio="120" />
+              <div class="option-body">
+                <span class="option-title">Perfilado de Barba</span>
+                <span class="option-meta">20 min • L. 120</span>
+              </div>
+            </label>
+
+            <label class="option-card">
+              <input type="radio" name="servicio" value="Servicio Completo" data-duracion="60" data-precio="350" />
+              <div class="option-body">
+                <span class="option-title">Servicio Completo</span>
+                <span class="option-meta">60 min • L. 350</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Paso 2: Barbero -->
+        <div class="card">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <h3>Elige tu barbero</h3>
+          </div>
+          <div class="barbers-grid" id="barberos">
+            <label class="barber-card">
+              <input type="radio" name="barbero" value="ANY" data-nombre="Cualquiera disponible" checked />
+              <div class="barber-avatar">★</div>
+              <div class="barber-info">
+                <strong>Cualquiera disponible</strong>
+                <span>Primera hora libre</span>
+              </div>
+            </label>
+
+            <label class="barber-card">
+              <input type="radio" name="barbero" value="BARB-01" data-nombre="Carlos" />
+              <div class="barber-avatar">C</div>
+              <div class="barber-info">
+                <strong>Carlos</strong>
+                <span>08:00 AM – 05:00 PM</span>
+              </div>
+            </label>
+
+            <label class="barber-card">
+              <input type="radio" name="barbero" value="BARB-02" data-nombre="Mateo" />
+              <div class="barber-avatar">M</div>
+              <div class="barber-info">
+                <strong>Mateo</strong>
+                <span>11:00 AM – 08:00 PM</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Paso 3: Fecha, Hora y Datos -->
+        <div class="card">
+          <div class="step-header">
+            <span class="step-num">3</span>
+            <h3>Fecha, hora y tus datos</h3>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="fecha">Fecha</label>
+              <input type="date" id="fecha" name="fecha" />
+            </div>
+            <div class="field">
+              <label for="nombre">Tu nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Luis Rivera" />
+            </div>
+            <div class="field">
+              <label for="telefono">WhatsApp</label>
+              <input type="tel" id="telefono" name="telefono" placeholder="Ej. 9999-9999" />
+            </div>
+          </div>
+
+          <div class="slots-block">
+            <span class="slots-label" id="slots-status">Horarios disponibles</span>
+            <div class="slots-grid" id="slots-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resumen lateral -->
+      <aside class="summary-panel">
+        <div class="card summary-card">
+          <h3>Resumen de tu cita</h3>
+          <ul class="summary-list">
+            <li><span>Servicio</span><strong id="res-servicio">Fade + Barba</strong></li>
+            <li><span>Barbero</span><strong id="res-barbero">Cualquiera disponible</strong></li>
+            <li><span>Fecha</span><strong id="res-fecha">--</strong></li>
+            <li><span>Hora</span><strong id="res-hora">--</strong></li>
+            <li><span>Duración</span><strong id="res-duracion">45 min</strong></li>
+            <li class="total-row"><span>Total estimado</span><strong id="res-precio">L. 260</strong></li>
+          </ul>
+          <button type="button" class="btn btn-primary btn-block" id="btn-confirmar">Confirmar por WhatsApp</button>
+          <p class="helper-note">Te pedimos avisar con al menos 2 horas de anticipación si necesitas reagendar.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Navaja &amp; Estilo • Vista del cliente (Bloque 1)</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
